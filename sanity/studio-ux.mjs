@@ -1,3 +1,4 @@
+import { projectDetailFields } from "../lib/localization.mjs";
 // Studio presentation only: field names and stored document shapes stay unchanged.
 const sections = [
   ['card', 'الكارت والغلاف', 'basic', ['mainTitle','slug','cardTitle','cardDescription','icon','iconMedia','cardImage','cardImageMedia','coverImage','coverImageMedia','coverVideo']],
@@ -28,27 +29,30 @@ function fieldsets(fields, english=false) {
 }
 export function improveStudioSchema(schema) {
   if(schema.name==='project') {
-    const fields=arrange(schema.fields.map(field=>{
-      if(field.name==='en') {
-        const translated=arrange(field.fields.map(f=>{
-          // Keep layout-dependent English uploads consistent with the shared selection.
-          const layout=f.name==='solutionFullImgMedia'?'solutionMediaLayout':f.name==='resultFullImgMedia'?'resultMediaLayout':null;
-          return layout?{...f,hidden:({document})=>document?.[layout]==='stacked'}:f;
-        }),true);
-        return {...field,title:'المحتوى الإنجليزي',description:'ترجم الأقسام المطلوبة، ثم فعّل جاهز للنشر بالإنجليزية. الصور المشتركة تُستخدم تلقائيًا إلا إذا رفعت بديلًا هنا.',options:{collapsible:false},fields:translated,fieldsets:fieldsets(translated,true)};
-      }
+    const fields=arrange(schema.fields).map(field => {
+      if (field.name === 'en') return {...field, hidden:true, group:'publishing'};
+      if (field.name === 'englishReady') return {...field, group:'publishing',description:'فعّل بعد إكمال الاسم والوصف بالإنجليزية في بيانات المشروع. نصوص الأقسام والوسائط مشتركة بين اللغتين.'};
+      if (field.name === 'awards') return {...field, of:field.of.map(obj=>({...obj, groups:undefined, fields:obj.fields.map(f=>({...f,group:undefined,...(f.name==='en'?{hidden:true}:{})}))}))};
+      if (projectDetailFields.includes(field.name)) return {...field, title:'العربية', fieldset:'pair_'+field.name};
       return field;
-    }));
+    });
+    for (const key of projectDetailFields) {
+      const source=schema.fields.find(f=>f.name===key);
+      const {validation,initialValue,...rest}=source;
+      const index=fields.findIndex(f=>f.name===key);
+      fields.splice(index+1,0,{...rest,name:key+'En',title:'English',group:'basic',fieldset:'pair_'+key,description:'النص الإنجليزي لبيانات المشروع.',options:{...rest.options,legacyEnglishKey:key}});
+    }
     return {...schema,groups:[
       {name:'basic',title:'١. بيانات المشروع',default:true},
-      {name:'story',title:'٢. أقسام المشروع'},
+      {name:'story',title:'٢. أقسام المشروع — محتوى مشترك'},
       {name:'links',title:'٣. روابط وأزرار'},
       {name:'publishing',title:'٤. الظهور والترتيب'},
-      {name:'en',title:'٥. English'},
       {name:'shared',title:'حقول قديمة',hidden:true},
       {name:'ar',title:'العربية',hidden:true},
-    ],fields,fieldsets:fieldsets(fields)};
+      {name:'en',title:'ترجمات قديمة',hidden:true},
+    ],fields,fieldsets:[...fieldsets(fields),...projectDetailFields.map(key=>({name:'pair_'+key,title:schema.fields.find(f=>f.name===key).title,group:'basic',options:{columns:2}}))]};
   }
+
   if(schema.name==='article') {
     const mapping={title:'intro',slug:'intro',date:'intro',category:'intro',excerpt:'intro',cover:'intro',sections:'content',body:'legacy',buttonUrl:'action',buttonLabel:'action'};
     return {...schema,groups:schema.groups.map(g=>g.name==='ar'?{...g,title:'المقال والأقسام'}:g.name==='shared'?{...g,title:'الغلاف والروابط'}:g),fieldsets:[

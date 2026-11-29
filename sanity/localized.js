@@ -1,4 +1,4 @@
-import { projectTextFields, articleTextFields } from "../lib/localization.mjs";
+import { projectTextFields, articleTextFields, projectEnglishValue } from "../lib/localization.mjs";
 const fieldsFor = {
   project: projectTextFields,
   article: articleTextFields,
@@ -7,7 +7,7 @@ const fieldsFor = {
   resumeContent: [],
 };
 const requiredFor = {
-  project: ["mainTitle", "cardDescription", "summary"],
+  project: ["mainTitle", "cardDescription"],
   article: ["title", "category"],
   faq: ["question", "answer"],
   testimonial: ["name", "quote"],
@@ -110,8 +110,9 @@ export function localizedSchema(schema) {
       r.custom((value, ctx) => {
         if (!value) return true;
         const doc = ctx.document;
-        if (requiredFor[schema.name].some((k) => !doc.en?.[k]?.trim()))
+        if (requiredFor[schema.name].some((k) => !(schema.name === "project" ? projectEnglishValue(doc, k) : doc.en?.[k])?.trim()))
           return "أكمل النصوص الإنجليزية الأساسية أولًا.";
+        if (schema.name === "project") return true;
         for (const [list, keys] of Object.entries({
           sections: ["title", "text"],
           experiences: ["role", "company", "period"],

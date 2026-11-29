@@ -34,10 +34,11 @@ test("English publication is opt-in and requires core translated content", () =>
   const result = localizeProject(project);
   assert.equal(result.mainTitle, "English project");
   assert.equal(result.cardTitle, "English project");
-  assert.equal(result.researchLead, "");
+  assert.equal(result.researchLead, "بحث عربي");
+  assert.equal(result.summary, project.summary);
   assert.equal(project.researchLead, "بحث عربي");
 });
-test("media, taxonomy and URLs are shared unless English media are supplied", () => {
+test("media, taxonomy and URLs stay shared even with legacy English overrides", () => {
   const shared = localizeProject(project);
   assert.equal(shared.coverImage, "/shared.mp4");
   assert.deepEqual(shared.gallery, ["/one.gif"]);
@@ -50,8 +51,8 @@ test("media, taxonomy and URLs are shared unless English media are supplied", ()
       gallery: ["/en-one.mp4", null],
     },
   });
-  assert.equal(custom.coverImage, "/english.gif");
-  assert.deepEqual(custom.gallery, ["/en-one.mp4"]);
+  assert.equal(custom.coverImage, "/shared.mp4");
+  assert.deepEqual(custom.gallery, ["/one.gif"]);
   assert.deepEqual(project.gallery, ["/one.gif"]);
 });
 test("article sections retain order and media but cannot publish incomplete translations", () => {
@@ -133,7 +134,7 @@ test("CMS retains original fields and exposes matching bilingual groups and nest
 });
 
 
-test("new case-study media slots share Arabic assets and allow English overrides", () => {
+test("all case-study media slots ignore legacy English overrides", () => {
   const keys = ["aboutSecondImg", "solutionFullImg", "workingImg", "workingSecondImg", "resultSecondImg", "resultFullImg"];
   const shared = Object.fromEntries(keys.map(key => [key, "/" + key + ".webp"]));
   const doc = { ...project, ...shared };
@@ -145,7 +146,7 @@ test("new case-study media slots share Arabic assets and allow English overrides
     assert.ok(schema.fields.some(field => field.name === key + "Media"));
     assert.ok(englishFields.some(field => field.name === key + "Media"));
     const translated = localizeProject({ ...doc, en: { ...doc.en, [key]: "/override.webp" } });
-    assert.equal(translated[key], "/override.webp");
+    assert.equal(translated[key], shared[key]);
     assert.equal(doc[key], shared[key]);
   }
 });
@@ -155,4 +156,14 @@ test("legacy home URLs and trailing slashes produce valid language targets", () 
   for (const path of ["/en/index", "/en/index/", "/en/index.html", "/en/"]) assert.equal(languageTarget(path), "/");
   assert.equal(languageTarget("/projects/sample/"), "/en/projects");
   assert.equal(languageTarget("/projects/sample/", ["/en/projects/sample"]), "/en/projects/sample");
+});
+
+test('paired English inputs override legacy translations while story text stays shared',()=>{
+ const doc={...project,mainTitleEn:'New title',cardDescriptionEn:'New description',cardTitleEn:'',summary:'Shared story',en:{...project.en,summary:'Old translation'},awards:[{title:'Shared award',en:{title:'Old award'}}]};
+ const result=localizeProject(doc);
+ assert.equal(result.mainTitle,'New title');
+ assert.equal(result.cardTitle,'New title');
+ assert.equal(result.summary,'Shared story');
+ assert.equal(result.awards[0].title,'Shared award');
+ assert.equal(localizeProject({...doc,mainTitleEn:''}),null);
 });

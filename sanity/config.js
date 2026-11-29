@@ -1,3 +1,4 @@
+import ProjectEnglishInput from "./ProjectEnglishInput";
 import { improveStudioSchema } from "./studio-ux.mjs";
 import { siteContentSchema } from "./site-content";
 import { localizedSchema } from "./localized";
@@ -71,7 +72,7 @@ export default defineConfig({
         faqSchema,
         testimonialSchema,
         resumeSchema,
-      ].map((schema) => improveStudioSchema(localizedSchema(schema))),
+      ].map((schema) => attachProjectInputs(improveStudioSchema(localizedSchema(schema)))),
     ],
     templates: (templates) =>
       templates.filter(
@@ -89,3 +90,8 @@ export default defineConfig({
         : actions,
   },
 });
+
+function attachProjectInputs(schema) {
+  if (schema.name !== 'project') return schema;
+  return {...schema, fields:schema.fields.map(field=>field.options?.legacyEnglishKey ? {...field,components:{input:ProjectEnglishInput}} : field)};
+}
