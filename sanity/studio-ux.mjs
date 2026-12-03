@@ -31,7 +31,7 @@ export function improveStudioSchema(schema) {
   if(schema.name==='project') {
     const fields=arrange(schema.fields).map(field => {
       if (field.name === 'en') return {...field, hidden:true, group:'publishing'};
-      if (field.name === 'englishReady') return {...field, group:'publishing',description:'فعّل بعد إكمال الاسم والوصف بالإنجليزية في بيانات المشروع. نصوص الأقسام والوسائط مشتركة بين اللغتين.'};
+      if (field.name === 'englishReady') return {...field, hidden:true, group:'publishing',description:'إعداد قديم؛ المشاريع المنشورة تظهر تلقائيًا في اللغتين.'};
       if (field.name === 'awards') return {...field, of:field.of.map(obj=>({...obj, groups:undefined, fields:obj.fields.map(f=>({...f,group:undefined,...(f.name==='en'?{hidden:true}:{})}))}))};
       if (projectDetailFields.includes(field.name)) return {...field, title:'العربية', fieldset:'pair_'+field.name};
       return field;
@@ -40,7 +40,7 @@ export function improveStudioSchema(schema) {
       const source=schema.fields.find(f=>f.name===key);
       const {validation,initialValue,...rest}=source;
       const index=fields.findIndex(f=>f.name===key);
-      fields.splice(index+1,0,{...rest,name:key+'En',title:'English',group:'basic',fieldset:'pair_'+key,description:'النص الإنجليزي لبيانات المشروع.',options:{...rest.options,legacyEnglishKey:key}});
+      fields.splice(index+1,0,{...rest,name:key+'En',title:'English',group:'basic',fieldset:'pair_'+key,description:key==='timeline'?'اختياري. اتركه فارغًا لتحويل المدة تلقائيًا، مثل ٤ أسابيع إلى 4 weeks. النص المكتوب هنا له الأولوية.':'اختياري. النص المكتوب هنا له الأولوية؛ وإلا تُحوّل البيانات المعروفة تلقائيًا ويُستخدم النص الأصلي فيما عدا ذلك.',options:{...rest.options,legacyEnglishKey:key}});
     }
     return {...schema,groups:[
       {name:'basic',title:'١. بيانات المشروع',default:true},

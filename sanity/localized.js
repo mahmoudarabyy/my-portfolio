@@ -108,6 +108,7 @@ export function localizedSchema(schema) {
       "فعّل بعد مراجعة الترجمة ثم اضغط Publish. لا تظهر النسخة الإنجليزية قبل التفعيل. تغيير العربي لا يترجم الإنجليزي تلقائيًا.",
     validation: (r) =>
       r.custom((value, ctx) => {
+        if (schema.name === 'project') return true;
         if (!value) return true;
         const doc = ctx.document;
         if (requiredFor[schema.name].some((k) => !(schema.name === "project" ? projectEnglishValue(doc, k) : doc.en?.[k])?.trim()))

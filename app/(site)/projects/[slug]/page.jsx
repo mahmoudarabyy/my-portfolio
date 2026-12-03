@@ -39,7 +39,7 @@ export async function generateMetadata({ params, lang = "ar" }) {
       canonical: localePath(`/projects/${project.id}`, lang),
       languages: {
         ar: `/projects/${project.id}`,
-        ...(project.englishReady ? { en: `/en/projects/${project.id}` } : {}),
+        en: `/en/projects/${project.id}`,
       },
     },
     openGraph: {

@@ -25,12 +25,9 @@ const project = {
     cardDescription: "English card",
   },
 };
-test("English publication is opt-in and requires core translated content", () => {
-  assert.equal(localizeProject({ ...project, englishReady: false }), null);
-  assert.equal(
-    localizeProject({ ...project, en: { mainTitle: "Only a title" } }),
-    null,
-  );
+test("published projects remain available in English with optional translations", () => {
+  assert.ok(localizeProject({ ...project, englishReady: false }));
+  assert.ok(localizeProject({ ...project, en: { mainTitle: "Only a title" } }));
   const result = localizeProject(project);
   assert.equal(result.mainTitle, "English project");
   assert.equal(result.cardTitle, "English project");
@@ -129,7 +126,7 @@ test("CMS retains original fields and exposes matching bilingual groups and nest
       },
     });
   assert.equal(validate(false, { document: {} }), true);
-  assert.notEqual(validate(true, { document: {} }), true);
+  assert.equal(validate(true, { document: {} }), true);
   assert.equal(validate(true, { document: project }), true);
 });
 
@@ -165,5 +162,5 @@ test('paired English inputs override legacy translations while story text stays 
  assert.equal(result.cardTitle,'New title');
  assert.equal(result.summary,'Shared story');
  assert.equal(result.awards[0].title,'Shared award');
- assert.equal(localizeProject({...doc,mainTitleEn:''}),null);
+ assert.equal(localizeProject({...doc,mainTitleEn:''}).mainTitle,project.mainTitle);
 });
