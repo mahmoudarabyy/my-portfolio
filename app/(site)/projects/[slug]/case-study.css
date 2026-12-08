@@ -662,3 +662,9 @@
 @media (max-width: 600px) {
   .project-study { --study-media-gap: 12px; }
 }
+
+/* Compact project facts, matching the same row layout in both languages. */
+.project-study .study-hero-meta { display:flex; flex-direction:column; gap:0; padding-top:0; }
+.project-study .study-hero-meta > div { display:grid; grid-template-columns:minmax(80px, .7fr) minmax(0, 1.3fr); gap:20px; padding:20px 0; border-bottom:var(--site-border-width) solid var(--site-border-color); }
+.project-study .study-hero-meta dt { margin:0; font-size:14px; }
+.project-study .study-hero-meta dd { margin:0; font-size:16px; overflow-wrap:anywhere; }

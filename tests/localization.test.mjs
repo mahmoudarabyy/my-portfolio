@@ -32,7 +32,7 @@ test("published projects remain available in English with optional translations"
   assert.equal(result.mainTitle, "English project");
   assert.equal(result.cardTitle, "English project");
   assert.equal(result.researchLead, "بحث عربي");
-  assert.equal(result.summary, project.summary);
+  assert.equal(result.summary, project.en.summary);
   assert.equal(project.researchLead, "بحث عربي");
 });
 test("media, taxonomy and URLs stay shared even with legacy English overrides", () => {
@@ -155,12 +155,14 @@ test("legacy home URLs and trailing slashes produce valid language targets", () 
   assert.equal(languageTarget("/projects/sample/", ["/en/projects/sample"]), "/en/projects/sample");
 });
 
-test('paired English inputs override legacy translations while story text stays shared',()=>{
+test('paired English inputs override legacy translations for project copy',()=>{
  const doc={...project,mainTitleEn:'New title',cardDescriptionEn:'New description',cardTitleEn:'',summary:'Shared story',en:{...project.en,summary:'Old translation'},awards:[{title:'Shared award',en:{title:'Old award'}}]};
  const result=localizeProject(doc);
  assert.equal(result.mainTitle,'New title');
  assert.equal(result.cardTitle,'New title');
- assert.equal(result.summary,'Shared story');
+ assert.equal(result.summary,'Old translation');
+ assert.equal(localizeProject({...doc,summaryEn:'New summary'}).summary,'New summary');
+ assert.equal(localizeProject({...doc,summaryEn:''}).summary,'Shared story');
  assert.equal(result.awards[0].title,'Shared award');
  assert.equal(localizeProject({...doc,mainTitleEn:''}).mainTitle,project.mainTitle);
 });

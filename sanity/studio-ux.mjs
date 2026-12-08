@@ -1,16 +1,16 @@
-import { projectDetailFields } from "../lib/localization.mjs";
+import { projectBilingualFields } from "../lib/localization.mjs";
 // Studio presentation only: field names and stored document shapes stay unchanged.
 const sections = [
   ['card', 'الكارت والغلاف', 'basic', ['mainTitle','slug','cardTitle','cardDescription','icon','iconMedia','cardImage','cardImageMedia','coverImage','coverImageMedia','coverVideo']],
-  ['details', 'معلومات المشروع', 'basic', ['client','field','year','timeline','role','categories']],
+  ['details', 'معلومات المشروع', 'basic', ['field','year','timeline','role','projectType','categories','client']],
   ['about', '١. عن المشروع', 'story', ['summary','aboutMediaLayout','aboutImg','aboutImgMedia','aboutSecondImg','aboutSecondImgMedia']],
   ['challenge', '٢. التحدي', 'story', ['problemLead','problemExtra','problemImg','problemImgMedia']],
   ['solution', '٣. الحل', 'story', ['researchLead','researchExtra','solutionLead','solutionMediaLayout','researchImg','researchImgMedia','researchSecondImg','researchSecondImgMedia','solutionFullImg','solutionFullImgMedia']],
   ['requirements', '٤. ما الذي احتاجته التجربة؟', 'story', ['requirements','requirementsExtra','requirementsImg','requirementsImgMedia']],
   ['working', '٥. طريقة العمل', 'story', ['workingModel','workingMediaLayout','workingImg','workingImgMedia','workingSecondImg','workingSecondImgMedia']],
   ['roadmap', '٦. خارطة الطريق', 'story', ['solutionImg','solutionImgMedia']],
-  ['result', '٧. نتيجة المشروع', 'story', ['resultTitle','resultBody','solutionExtra','resultMediaLayout','resultImg','resultImgMedia','resultSecondImg','resultSecondImgMedia','resultFullImg','resultFullImgMedia']],
-  ['gallery', '٨. اكتشف جميع الشاشات', 'story', ['gallery']],
+  ['result', '٦. نتيجة المشروع', 'story', ['resultTitle','resultBody','solutionExtra','resultMediaLayout','resultImg','resultImgMedia','resultSecondImg','resultSecondImgMedia','resultFullImg','resultFullImgMedia']],
+  ['gallery', '٧. اكتشف جميع الشاشات', 'story', ['gallery']],
   ['awards', 'الجوائز — اختياري', 'story', ['awards']],
   ['links', 'الأزرار تحت اسم المشروع — كلها اختيارية', 'links', ['websiteUrl','behanceUrl','appStoreUrl','googlePlayUrl']],
   ['publish', 'الترتيب والظهور', 'publishing', ['sortOrder','featured','featuredOrder','cardLayout']],
@@ -30,27 +30,28 @@ function fieldsets(fields, english=false) {
 export function improveStudioSchema(schema) {
   if(schema.name==='project') {
     const fields=arrange(schema.fields).map(field => {
+      if (['solutionImg','solutionImgMedia','client'].includes(field.name)) return {...field,hidden:true};
       if (field.name === 'en') return {...field, hidden:true, group:'publishing'};
       if (field.name === 'englishReady') return {...field, hidden:true, group:'publishing',description:'إعداد قديم؛ المشاريع المنشورة تظهر تلقائيًا في اللغتين.'};
       if (field.name === 'awards') return {...field, of:field.of.map(obj=>({...obj, groups:undefined, fields:obj.fields.map(f=>({...f,group:undefined,...(f.name==='en'?{hidden:true}:{})}))}))};
-      if (projectDetailFields.includes(field.name)) return {...field, title:'العربية', fieldset:'pair_'+field.name};
+      if (projectBilingualFields.includes(field.name)) return {...field, title:'العربية', fieldset:'pair_'+field.name};
       return field;
     });
-    for (const key of projectDetailFields) {
+    for (const key of projectBilingualFields) {
       const source=schema.fields.find(f=>f.name===key);
       const {validation,initialValue,...rest}=source;
       const index=fields.findIndex(f=>f.name===key);
-      fields.splice(index+1,0,{...rest,name:key+'En',title:'English',group:'basic',fieldset:'pair_'+key,description:key==='timeline'?'اختياري. اتركه فارغًا لتحويل المدة تلقائيًا، مثل ٤ أسابيع إلى 4 weeks. النص المكتوب هنا له الأولوية.':'اختياري. النص المكتوب هنا له الأولوية؛ وإلا تُحوّل البيانات المعروفة تلقائيًا ويُستخدم النص الأصلي فيما عدا ذلك.',options:{...rest.options,legacyEnglishKey:key}});
+      fields.splice(index+1,0,{...rest,name:key+'En',title:'English',group:position.get(key)?.group || 'basic',fieldset:'pair_'+key,hidden:key==='client' ? true : rest.hidden,description:key==='timeline'?'اختياري. اتركه فارغًا لتحويل المدة تلقائيًا، مثل ٤ أسابيع إلى 4 weeks. النص المكتوب هنا له الأولوية.':'اكتب الترجمة أو استخدم زر ترجم من العربي، ثم راجعها قبل الاعتماد.',options:{...rest.options,legacyEnglishKey:key}});
     }
     return {...schema,groups:[
       {name:'basic',title:'١. بيانات المشروع',default:true},
-      {name:'story',title:'٢. أقسام المشروع — محتوى مشترك'},
+      {name:'story',title:'٢. أقسام المشروع — عربي / English'},
       {name:'links',title:'٣. روابط وأزرار'},
       {name:'publishing',title:'٤. الظهور والترتيب'},
       {name:'shared',title:'حقول قديمة',hidden:true},
       {name:'ar',title:'العربية',hidden:true},
       {name:'en',title:'ترجمات قديمة',hidden:true},
-    ],fields,fieldsets:[...fieldsets(fields),...projectDetailFields.map(key=>({name:'pair_'+key,title:schema.fields.find(f=>f.name===key).title,group:'basic',options:{columns:2}}))]};
+    ],fields,fieldsets:[...fieldsets(fields),...projectBilingualFields.map(key=>({name:'pair_'+key,title:schema.fields.find(f=>f.name===key).title,group:position.get(key)?.group || 'basic',options:{columns:2}}))].sort((a,b)=>fields.findIndex(f=>f.fieldset===a.name)-fields.findIndex(f=>f.fieldset===b.name))};
   }
 
   if(schema.name==='article') {

@@ -20,11 +20,11 @@ test('Each case-study section keeps copy, layout and uploads together in page or
   const s=improveStudioSchema(localizedSchema(projectSchema));
   for(const keys of [['summary','aboutMediaLayout','aboutImgMedia','aboutSecondImgMedia'],['researchLead','solutionMediaLayout','researchImgMedia','researchSecondImgMedia','solutionFullImgMedia'],['workingModel','workingMediaLayout','workingImgMedia','workingSecondImgMedia'],['resultBody','resultMediaLayout','resultImgMedia','resultSecondImgMedia','resultFullImgMedia']]){
     const fields=keys.map(k=>s.fields.find(f=>f.name===k));
-    assert.ok(fields.every(f=>f.group==='story'&&f.fieldset===fields[0].fieldset));
+    assert.ok(fields.every(f=>f.group==='story'));
     assert.ok(s.fields.indexOf(fields[1])<s.fields.indexOf(fields[2]));
   }
   assert.equal(s.fields.find(f=>f.name==='en').hidden,true);
-  for(const key of ['mainTitle','cardTitle','cardDescription','client','field','timeline','role']) {
+  for(const key of ['mainTitle','cardTitle','cardDescription','field','timeline','role','projectType','summary','problemLead','problemExtra','researchLead','researchExtra','requirements','requirementsExtra','workingModel','resultTitle','resultBody']) {
     const ar=s.fields.find(f=>f.name===key), en=s.fields.find(f=>f.name===key+'En');
     assert.equal(ar.fieldset,en.fieldset);
     assert.equal(s.fieldsets.find(f=>f.name===ar.fieldset).options.columns,2);

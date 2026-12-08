@@ -116,24 +116,6 @@ export default async function ProjectPage({ params, lang = "ar" }) {
   const projects = await getProjects(lang);
   const study = getCaseStudy(project, lang);
   const related = projects.filter((item) => item.id !== project.id).slice(0, 3);
-  const roadmap = [
-    {
-      title: "البحث والاستكشاف",
-      items: [
-        "فهم المشكلة والمستخدم",
-        "مراجعة التجارب المشابهة",
-        "تحديد الأولويات",
-      ],
-    },
-    {
-      title: "تجربة المستخدم",
-      items: ["تنظيم المحتوى", "تدفقات الاستخدام", "تصور الشاشات"],
-    },
-    {
-      title: "تصميم الواجهات",
-      items: ["الاتجاه البصري", "تفاصيل التفاعل", "عرض التصميم النهائي"],
-    },
-  ];
   return (
     <main id="main-content" className="project-study">
       <DetailClose
@@ -148,12 +130,11 @@ export default async function ProjectPage({ params, lang = "ar" }) {
         </Reveal>
         <dl className="study-hero-meta">
           {[
-            ["المجال", project.field],
-            [
-              "الفترة",
-              [project.year, project.timeline].filter(Boolean).join(" · "),
-            ],
-            ["العميل", project.client],
+            [lang === 'en' ? 'Year' : 'السنة', project.year],
+            [lang === 'en' ? 'Industry' : 'المجال', project.field],
+            [lang === 'en' ? 'Role' : 'الدور', project.role],
+            [lang === 'en' ? 'Timeline' : 'المدة', project.timeline],
+            [lang === 'en' ? 'Type' : 'نوع المشروع', project.projectType || project.categories.map(category=>t({mobile:'تطبيق جوال',web:'موقع إلكتروني',dashboard:'لوحة تحكم',gov:'خدمات حكومية'}[category] || category)).join(' · ')],
           ]
             .filter(([, value]) => value)
             .map(([label, value]) => (
@@ -162,12 +143,6 @@ export default async function ProjectPage({ params, lang = "ar" }) {
                 <dd>{value}</dd>
               </div>
             ))}
-          {study.awards.length > 0 && (
-            <div>
-              <dt>{t("الجوائز")}</dt>
-              <dd>{study.awards.map((award) => award.title).join(" · ")}</dd>
-            </div>
-          )}
         </dl>
       </header>
 
@@ -180,34 +155,6 @@ export default async function ProjectPage({ params, lang = "ar" }) {
       </div>
 
       <div className="study-shell">
-        <section
-          className="study-editorial study-overview"
-          aria-label={t("نطاق المشروع")}
-        >
-          <div className="study-overview-grid">
-            <div>
-              <p className="study-label">{t("الخدمات")}</p>
-              <p>{project.role || t("تصميم تجربة وواجهة المستخدم")}</p>
-            </div>
-            <div>
-              <p className="study-label">{t("نطاق المشروع")}</p>
-              <div className="study-tags">
-                {project.categories.map((category) => (
-                  <span key={category}>
-                    {t(
-                      {
-                        mobile: "تطبيق جوال",
-                        web: "موقع إلكتروني",
-                        dashboard: "لوحة تحكم",
-                        gov: "خدمات حكومية",
-                      }[category] || category,
-                    )}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
         {study.awards.length > 0 && (
           <Editorial label={t("الجوائز والتقدير")} className="study-awards">
             {study.awards.map((award, i) => (
@@ -311,35 +258,7 @@ export default async function ProjectPage({ params, lang = "ar" }) {
             second={project.workingSecondImg}
             title={project.mainTitle + " — " + t("طريقة العمل")}
           />
-          <div className="study-text-block">
-            <h2>{t("خارطة الطريق")}</h2>
-            <p className="study-prose">
-              {t("من فهم المشكلة إلى عرض الواجهات والتفاصيل النهائية.")}
-            </p>
-          </div>
-          <div className="study-roadmap">
-            {roadmap.map((step, index) => (
-              <div key={step.title}>
-                <span className="study-step-number">0{index + 1}</span>
-                <h3>{t(step.title)}</h3>
-                <ul>
-                  {step.items.map((item) => (
-                    <li key={item}>{t(item)}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          {project.timeline && (
-            <p className="study-duration">
-              {t("مدة المشروع")} <strong>{project.timeline}</strong>
-            </p>
-          )}
         </Editorial>
-        <Media
-          src={project.solutionImg || study.images.at(-1)}
-          title={`${project.mainTitle} — ${lang === "en" ? "Design process" : "بعد خارطة الطريق"}`}
-        />
 
         <Editorial
           label={t("نتيجة المشروع")}
