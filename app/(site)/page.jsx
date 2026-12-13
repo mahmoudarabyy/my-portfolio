@@ -5,7 +5,8 @@ import { localePath } from "../../lib/localization.mjs";
 import Link from "next/link";
 import HomeHero from "../../components/HomeHero";
 import HomeSections from "../../components/HomeSections";
-import ProjectCard from "../../components/project-card";
+import FeaturedWork from "../../components/featured-work";
+import SiteImage from "../../components/site-image";
 import Reveal from "../../components/reveal";
 import { getProjects } from "../../lib/projects";
 import { getFeaturedProjects } from "../../lib/project-data.mjs";
@@ -35,16 +36,15 @@ export default async function HomePage({ lang = "ar" }) {
               )}
             </p>
           </Reveal>
-          <div className="programs-grid">
-            {featured.map((project) => (
-              <ProjectCard
-                lang={lang}
-                key={project.id}
-                project={project}
-                featured
-              />
+          <FeaturedWork lang={lang} items={featured.map(project => ({
+            title: project.cardTitle,
+            href: localePath("/projects/" + project.id, lang),
+          }))}>
+            {featured.map(project => (
+              <SiteImage key={project.id} src={project.cardImage} alt={project.cardTitle}
+                sizes="(max-width: 768px) 78vw, (max-width: 1600px) 52vw, 820px" />
             ))}
-          </div>
+          </FeaturedWork>
           {!featured.length && lang === "en" && (
             <p className="writing-empty">
               Case studies in English are coming soon.
