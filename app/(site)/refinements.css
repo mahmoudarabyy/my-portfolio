@@ -129,7 +129,7 @@ a.btn-menu-consultation:hover {
   background-color: #0a0a0a !important;
 }
 :root[data-theme="light"] :is(#about, #articles, .client-voices) {
-  background-color: var(--theme-canvas) !important;
+  background-color: var(--theme-surface) !important;
 }
 #about.about-section {
   padding-block: 0 !important;
@@ -1023,4 +1023,45 @@ a.btn-menu-consultation:hover {
   }
   #about.about-section { padding-top: 48px !important; }
   #about .about-container { padding-bottom: 64px; }
+}
+
+/* Home featured work and profile */
+@media (min-width: 769px) {
+  #projects .programs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 56px clamp(24px, 3vw, 40px);
+  }
+}
+#about .about-container {
+  flex-direction: column !important;
+  gap: clamp(28px, 3vw, 44px) !important;
+}
+#about .about-content-column,
+#about .about-visual-column {
+  flex: none !important;
+  width: 100%;
+  max-width: 880px !important;
+  margin-inline: auto !important;
+  box-sizing: border-box;
+}
+#about .about-visual-column { padding: 0 !important; }
+#about .about-social-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.25vw, 16px);
+}
+#about .portrait-social-logo {
+  width: clamp(28px, 3vw, 38px);
+  height: clamp(28px, 3vw, 38px);
+}
+@media (max-width: 1024px) {
+  #about .about-container { padding-bottom: 48px !important; }
+  #about .about-visual-column { padding-inline: clamp(1.25rem, 5vw, 2rem) !important; }
+}
+@media (max-width: 768px) {
+  #projects .programs-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  #about .about-social-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 480px;
+    margin-inline: auto;
+  }
 }

@@ -19,7 +19,7 @@ export default function ProjectCard({
           src={project.cardImage}
           alt={project.cardTitle}
           className="project-card-image"
-          sizes="(max-width: 1024px) 100vw, 33vw"
+          sizes={featured ? "(max-width: 768px) 100vw, (max-width: 1440px) 50vw, 680px" : "(max-width: 1024px) 100vw, 33vw"}
         />
       </Reveal>
       <div className="program-info">
