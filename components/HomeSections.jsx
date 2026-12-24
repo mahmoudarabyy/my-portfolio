@@ -1,3 +1,5 @@
+import { getResumeContent } from "../lib/resume-content";
+import { resumeIcons } from "../lib/resume-icons";
 import { ui } from "../lib/ui";
 import { localePath } from "../lib/localization.mjs";
 import Link from "next/link";
@@ -12,14 +14,15 @@ import PortraitSocials from "./portrait-socials";
 
 export default async function HomeSections({ lang = "ar", content }) {
   const t = (text) => ui(lang, text);
-  const [allArticles, homeContent] = await Promise.all([
+  const [allArticles, homeContent, { experiences }] = await Promise.all([
     getArticles(lang),
     getHomeContent(lang),
+    getResumeContent(lang).catch(() => ({ experiences: [] })),
   ]);
   const articles = allArticles.slice(0, 3);
   return (
     <>
-      <Reveal as="section" className="about-section" id="about">
+      <section className="about-section" id="about">
         <div className="about-frame-container" aria-hidden="true">
           <div className="about-stripe about-stripe-right">
             <SiteImage
@@ -36,56 +39,55 @@ export default async function HomeSections({ lang = "ar", content }) {
             />
           </div>
         </div>
-        <div className="about-container">
-          <div className="about-content-column">
-            <div className="about-statement-text">
-              <p className="about-statement-lead">{content.aboutLead}</p>
-              <p className="about-statement-desc">{content.aboutBody}</p>
-              <p className="about-statement-desc">{content.aboutClosing}</p>
-            </div>
-            <div className="about-stats-row">
-              <div className="about-stat-item">
-                <span className="stat-number">{"20"}</span>
-                <span className="stat-label">{t("عميل سعيد")}</span>
-              </div>
-              <div className="about-stat-item">
-                <span className="stat-number">{"25"}</span>
-                <span className="stat-label">{t("مشروع مكتمل")}</span>
-              </div>
-              <div className="about-stat-item">
-                <span className="stat-number">{"+4"}</span>
-                <span className="stat-label">{t("سنوات خبرة")}</span>
-              </div>
-            </div>
-            <div className="about-cv-wrapper">
-              <Link
-                href={localePath("/resume", lang)}
-                className="btn-about-cv"
-                aria-label={t("السيرة الذاتية")}
-              >
-                <span>{t("السيرة الذاتية")}</span>
-                <svg
-                  className="cv-arrow-icon"
-                  width="18"
-                  height="18"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M19 12H5"></path>
-                  <path d="M12 19l-7-7 7-7"></path>
+        <div className="bio-layout">
+          <div className="bio-center">
+            <div className="bio-pin">
+              <h2>{lang === "en" ? "About me" : "معلومات عني"}</h2>
+              <p className="bio-lead">{content.aboutLead}</p>
+              <p>{content.aboutBody}</p>
+              <p>{content.aboutClosing}</p>
+              <PortraitSocials lang={lang} />
+              <Link href={localePath("/resume", lang)} className="btn-about-cv">
+                {t("السيرة الذاتية")}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M19 12H5m7 7-7-7 7-7" />
                 </svg>
               </Link>
             </div>
           </div>
-          <div className="about-visual-column">
-            <PortraitSocials lang={lang} />
+          <div className="bio-facts">
+            {[[25, "مشروع مكتمل"], [20, "عميل سعيد"], [4, "سنوات خبرة"]].map(([value, label]) => (
+              <Reveal className="bio-stat" key={label}>
+                <strong dir="ltr">{value}{value === 4 && "+"}</strong>
+                <span>{t(label)}</span>
+              </Reveal>
+            ))}
+            <h3>{lang === "en" ? "My tools" : "أدواتي"}</h3>
+            {bioTools.map(([icon, name]) => (
+              <Reveal className="bio-tool" key={icon}>
+                <SiteImage src={`/tool-icons/${icon}.svg`} alt="" width={32} height={32} sizes="32px" />
+                <span dir="ltr">{name}</span>
+              </Reveal>
+            ))}
           </div>
+          {experiences.length > 0 && (
+            <div className="bio-work">
+              <h3>{lang === "en" ? "My experience" : "خبراتي"}</h3>
+              {experiences.slice(0, 4).map(item => {
+                const icon = item.iconUrl || resumeIcons[item.company?.trim()];
+                return (
+                  <Reveal className="bio-job" key={item._key}>
+                    {icon && <SiteImage src={icon} alt="" width={40} height={40} sizes="40px" />}
+                    <h4>{item.company}</h4>
+                    <p>{item.role}</p>
+                    <small>{item.period}</small>
+                  </Reveal>
+                );
+              })}
+            </div>
+          )}
         </div>
-      </Reveal>
+      </section>
       <Reveal as="section" className="services-section" id="services">
         <div className="services-frame-container" aria-hidden="true">
           <div className="services-stripe services-stripe-right">
@@ -168,6 +170,13 @@ export default async function HomeSections({ lang = "ar", content }) {
     </>
   );
 }
+
+const bioTools = [
+  ["figma", "Figma"],
+  ["adobe-photoshop", "Photoshop"],
+  ["adobe-illustrator", "Illustrator"],
+  ["adobe-after-effects", "After Effects"],
+];
 
 const serviceScreens = [
   "/خدماتي/Pro Display XDR6547567.png",
