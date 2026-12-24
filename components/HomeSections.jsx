@@ -9,7 +9,7 @@ import ClientTestimonials from "./client-testimonials";
 import Reveal from "./reveal";
 import SiteImage from "./site-image";
 import PortraitSocials from "./portrait-socials";
-import { ServiceCard, ServicesGrid } from "./interactions";
+
 export default async function HomeSections({ lang = "ar", content }) {
   const t = (text) => ui(lang, text);
   const [allArticles, homeContent] = await Promise.all([
@@ -104,68 +104,41 @@ export default async function HomeSections({ lang = "ar", content }) {
           </div>
         </div>
         <div className="services-container">
-          <div className="services-header">
-            <h2 className="services-title">{t("خدماتي")}</h2>
-            <p className="services-subtitle">{content.servicesIntro}</p>
+          <h2 className="offer-label">{t("خدماتي")}</h2>
+          <div className="offer-banner" aria-hidden="true" dir="ltr">
+            <div className="offer-track">
+              {[0,1].map(copy => (
+                <div className="offer-run" key={copy}>
+                  {[0,1,2,3].map(n => (
+                    <div key={n} className="offer-word">
+                      <span>{t("خدماتي")}</span>
+                      <small dir={lang === "en" ? "ltr" : "rtl"}>{lang === "en" ? "What I offer" : "ما أقدّمه"}</small>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
-          <ServicesGrid>
-            <ServiceCard className="service-card" data-service="1">
-              <div className="service-badge">{"01"}</div>
-              <div className="service-mockup-wrap">
-                <SiteImage
-                  src="/خدماتي/Pro Display XDR6547567.png"
-                  alt={content.service1Title}
-                  className="service-mockup-img"
-                />
-              </div>
-              <div className="service-content">
-                <h3 className="service-title">{content.service1Title}</h3>
-                <p className="service-description">{content.service1Body}</p>
-              </div>
-            </ServiceCard>
-            <ServiceCard className="service-card" data-service="2">
-              <div className="service-badge">{"02"}</div>
-              <div className="service-mockup-wrap">
-                <SiteImage
-                  src="/خدماتي/Pro Display XDR.png"
-                  alt={t("تصميم واجهة المستخدم")}
-                  className="service-mockup-img"
-                />
-              </div>
-              <div className="service-content">
-                <h3 className="service-title">{content.service2Title}</h3>
-                <p className="service-description">{content.service2Body}</p>
-              </div>
-            </ServiceCard>
-            <ServiceCard className="service-card" data-service="3">
-              <div className="service-badge">{"03"}</div>
-              <div className="service-mockup-wrap">
-                <SiteImage
-                  src="/خدماتي/Pro Display XDR7568.png"
-                  alt={t("تصميم الهوية البصرية")}
-                  className="service-mockup-img"
-                />
-              </div>
-              <div className="service-content">
-                <h3 className="service-title">{content.service3Title}</h3>
-                <p className="service-description">{content.service3Body}</p>
-              </div>
-            </ServiceCard>
-            <ServiceCard className="service-card" data-service="4">
-              <div className="service-badge">{"04"}</div>
-              <div className="service-mockup-wrap">
-                <SiteImage
-                  src="/خدماتي/90890-ب.png"
-                  alt={t("التطوير البرمجي")}
-                  className="service-mockup-img"
-                />
-              </div>
-              <div className="service-content">
-                <h3 className="service-title">{content.service4Title}</h3>
-                <p className="service-description">{content.service4Body}</p>
-              </div>
-            </ServiceCard>
-          </ServicesGrid>
+          <div className="offer-list">
+            {offers.map(({image,ar,en}, i) => {
+              const [promise,...tags] = lang === "en" ? en : ar;
+              return (
+                <details key={image} className="offer-row" name="portfolio-services" open={i === 0}>
+                  <summary>
+                    <span className="offer-index" dir="ltr">0{i+1}</span>
+                    <span className="offer-title">{content["service"+(i+1)+"Title"]}</span>
+                    <span className="offer-promise">{promise}</span>
+                    <span className="offer-art"><SiteImage src={image} alt="" sizes="200px" /></span>
+                    <span className="offer-toggle" aria-hidden="true" />
+                  </summary>
+                  <div className="offer-copy">
+                    <p>{content["service"+(i+1)+"Body"]}</p>
+                    <ul>{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+                  </div>
+                </details>
+              );
+            })}
+          </div>
         </div>
       </Reveal>
       <ClientTestimonials lang={lang} testimonials={homeContent.testimonials} />
@@ -214,3 +187,74 @@ export default async function HomeSections({ lang = "ar", content }) {
     </>
   );
 }
+
+const offers = [
+  {
+    "image": "/خدماتي/Pro Display XDR6547567.png",
+    "ar": [
+      "رحلة أسهل",
+      "بحث المستخدم",
+      "تدفّقات الاستخدام",
+      "مخططات أولية",
+      "اختبار الاستخدام"
+    ],
+    "en": [
+      "Simpler journeys",
+      "User research",
+      "User flows",
+      "Wireframes",
+      "Usability testing"
+    ]
+  },
+  {
+    "image": "/خدماتي/Pro Display XDR.png",
+    "ar": [
+      "واجهات واضحة",
+      "مواقع إلكترونية",
+      "تطبيقات جوال",
+      "لوحات تحكم",
+      "أنظمة تصميم"
+    ],
+    "en": [
+      "Clarity on every screen",
+      "Websites",
+      "Mobile apps",
+      "Dashboards",
+      "Design systems"
+    ]
+  },
+  {
+    "image": "/خدماتي/Pro Display XDR7568.png",
+    "ar": [
+      "هوية تميّزك",
+      "تصميم الشعار",
+      "الألوان",
+      "الخطوط",
+      "دليل الهوية"
+    ],
+    "en": [
+      "A distinctive identity",
+      "Logo design",
+      "Color palette",
+      "Typography",
+      "Brand guidelines"
+    ]
+  },
+  {
+    "image": "/خدماتي/90890-ب.png",
+    "ar": [
+      "من التصميم للإطلاق",
+      "تطوير الواجهات",
+      "تصميم متجاوب",
+      "حركة وتفاعل",
+      "تحسين الأداء"
+    ],
+    "en": [
+      "From design to launch",
+      "Front-end development",
+      "Responsive layouts",
+      "Motion",
+      "Performance"
+    ]
+  }
+];
