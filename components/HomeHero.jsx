@@ -33,6 +33,13 @@ export default function HomeHero({ lang = "ar", content }) {
 
         </div>
         <div className="hero-container">
+          <SiteImage
+            src="/Hero/صورتي.png"
+            alt={lang === "en" ? "Mahmoud Araby" : "محمود عربي"}
+            className="intro-portrait"
+            sizes="(max-width: 768px) 150px, 180px"
+            preload
+          />
           <HeroTitle title={content.heroTitle} />
           <Reveal as="p" delay={160} className="hero-description">
             {content.heroDescription}
@@ -62,6 +69,7 @@ export default function HomeHero({ lang = "ar", content }) {
             </a>
           </Reveal>
         </div>
+        <SiteImage src="/Hero/duck.png" alt="" className="intro-duck" sizes="48px" />
       </section>
     </>
   );

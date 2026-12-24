@@ -1,4 +1,3 @@
-import SiteImage from "./site-image";
 import Reveal from "./reveal";
 
 export default function HeroTitle({ title }) {
@@ -8,22 +7,11 @@ export default function HeroTitle({ title }) {
 
   return (
     <h1 className="intro-headline" aria-label={title}>
-      {lines.map((line, index) => {
-        const split = Math.ceil(line.length / 2);
-        return (
-          <Reveal as="span" key={index} className="intro-line" delay={index * 90}>
-            {line.slice(0, split).join(" ")}{" "}
-            <SiteImage
-              src={index ? "/Hero/duck.png" : "/Hero/صورتي.png"}
-              alt=""
-              className="intro-sticker"
-              sizes="88px"
-              preload
-            />{" "}
-            {line.slice(split).join(" ")}
-          </Reveal>
-        );
-      })}
+      {lines.map((line, index) => (
+        <Reveal as="span" key={index} className="intro-line" delay={index * 90}>
+          {line.join(" ")}
+        </Reveal>
+      ))}
     </h1>
   );
 }
