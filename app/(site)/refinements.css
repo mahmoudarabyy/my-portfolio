@@ -1051,6 +1051,14 @@ a.btn-menu-consultation:hover {
   user-select: none;
   cursor: grab;
 }
+@media (min-width: 901px) {
+  /* Keep adjacent slides inside the two 24px rulers. */
+  #projects .work-stage {
+    width: min(1352px, 100vw - 80px);
+    margin-inline: calc(50% - min(676px, 50vw - 40px));
+    overflow-x: clip;
+  }
+}
 .work-stage::before { content: ""; display: block; width: var(--slide-width); aspect-ratio: 16/9; }
 .work-slide {
   position: absolute;
@@ -1172,8 +1180,17 @@ body:has(#about .bio-layout) { overflow-x: clip; }
   line-height: 1.7;
   color: var(--color-text-muted);
 }
-.bio-pin p { margin-top: 14px; text-wrap: pretty; }
-.bio-pin .bio-lead { color: var(--theme-ink); font-size: clamp(18px, 1.55vw, 22px); font-weight: 600; }
+.bio-pin > p {
+  margin-top: 14px;
+  font-size: clamp(14px, 1.2vw, 15px);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.bio-pin .bio-lead { color: var(--theme-ink); font-size: clamp(16px, 1.35vw, 18px); font-weight: 600; }
 #about .bio-pin .about-social-grid {
   margin: 28px auto 22px;
   grid-template-columns: repeat(6, minmax(0, 1fr));

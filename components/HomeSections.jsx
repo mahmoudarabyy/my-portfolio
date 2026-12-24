@@ -12,6 +12,27 @@ import Reveal from "./reveal";
 import SiteImage from "./site-image";
 import PortraitSocials from "./portrait-socials";
 
+export function SectionRulers() {
+  return (
+    <div className="services-frame-container" aria-hidden="true">
+      <div className="services-stripe services-stripe-right">
+        <SiteImage
+          src="/خدماتي/شريط جانبي rightt.svg"
+          alt=""
+          className="stripe-svg"
+        />
+      </div>
+      <div className="services-stripe services-stripe-left">
+        <SiteImage
+          src="/خدماتي/شريط جانبي laft.svg"
+          alt=""
+          className="stripe-svg"
+        />
+      </div>
+    </div>
+  );
+}
+
 export default async function HomeSections({ lang = "ar", content }) {
   const t = (text) => ui(lang, text);
   const [allArticles, homeContent, { experiences }] = await Promise.all([
@@ -89,22 +110,7 @@ export default async function HomeSections({ lang = "ar", content }) {
         </div>
       </section>
       <Reveal as="section" className="services-section" id="services">
-        <div className="services-frame-container" aria-hidden="true">
-          <div className="services-stripe services-stripe-right">
-            <SiteImage
-              src="/خدماتي/شريط جانبي rightt.svg"
-              alt=""
-              className="stripe-svg"
-            />
-          </div>
-          <div className="services-stripe services-stripe-left">
-            <SiteImage
-              src="/خدماتي/شريط جانبي laft.svg"
-              alt=""
-              className="stripe-svg"
-            />
-          </div>
-        </div>
+        <SectionRulers />
         <div className="services-container">
           <div className="services-header">
             <h2 className="services-title">{t("خدماتي")}</h2>

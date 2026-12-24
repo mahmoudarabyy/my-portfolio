@@ -3,7 +3,7 @@ import { getSiteContent } from "../../lib/site-content";
 import { ui } from "../../lib/ui";
 import { localePath } from "../../lib/localization.mjs";
 import HomeHero from "../../components/HomeHero";
-import HomeSections from "../../components/HomeSections";
+import HomeSections, { SectionRulers } from "../../components/HomeSections";
 import FeaturedWork from "../../components/featured-work";
 import SiteImage from "../../components/site-image";
 import Reveal from "../../components/reveal";
@@ -26,6 +26,7 @@ export default async function HomePage({ lang = "ar" }) {
     <main id="main-content">
       <HomeHero lang={lang} content={content} />
       <section className="programs-section" id="projects">
+        <SectionRulers />
         <div className="programs-container-border">
           <Reveal className="programs-header">
             <h2 className="programs-title">{t("اهم مشاريعي")}</h2>
