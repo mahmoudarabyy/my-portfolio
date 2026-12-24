@@ -1073,24 +1073,8 @@ a.btn-menu-consultation:hover {
 .work-slide[data-side="-2"], .work-slide[data-side="2"] { opacity: 0; pointer-events: none; --offset: 210%; }
 .work-slide[data-side="-2"] { --offset: -210%; }
 .work-stage[data-moving] .work-slide { cursor: grabbing; transition: none; }
-.work-controls { display: flex; justify-content: center; align-items: center; gap: 24px; text-align: center; }
-.work-controls > div { min-width: 0; width: max-content; max-width: calc(100% - 136px); }
-.work-controls strong, .work-controls small { display: block; }
-.work-controls strong { white-space: nowrap; font-size: clamp(17px, 1.45vw, 22px); }
-.work-controls small { color: var(--color-text-muted); font-size: 14px; margin-top: 4px; }
-.work-controls button {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
-  background: var(--theme-surface); color: var(--theme-ink); cursor: pointer;
-  border: var(--site-border-width) solid var(--site-border-color);
-}
-.work-controls button:hover { color: white; background: #5f3cbf; }
 @media (max-width: 768px) {
   .work-stage { --slide-width: 78vw; --slide-gap: 10px; padding-block: 18px 26px; }
-  .work-controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; gap: 10px; }
-  .work-controls > div { display: contents; }
-  .work-controls strong { grid-area: 1 / 1 / 2 / -1; }
-  .work-controls small { grid-area: 2 / 2; margin: 0; }
-  .work-controls button { grid-row: 2; }
 }
 @media (prefers-reduced-motion: reduce) { .work-slide { transition: none; } }
 

@@ -2,7 +2,6 @@ import { socialMetadata } from "../../lib/site";
 import { getSiteContent } from "../../lib/site-content";
 import { ui } from "../../lib/ui";
 import { localePath } from "../../lib/localization.mjs";
-import Link from "next/link";
 import HomeHero from "../../components/HomeHero";
 import HomeSections from "../../components/HomeSections";
 import FeaturedWork from "../../components/featured-work";
@@ -50,11 +49,6 @@ export default async function HomePage({ lang = "ar" }) {
               Case studies in English are coming soon.
             </p>
           )}
-          <div className="programs-footer">
-            <Link href={localePath("/projects", lang)} className="btn-view-all">
-              {t("عرض جميع المشاريع")}
-            </Link>
-          </div>
         </div>
       </section>
       <HomeSections lang={lang} content={content} />
