@@ -33,20 +33,34 @@ export default function HomeHero({ lang = "ar", content }) {
 
         </div>
         <div className="hero-container">
-          <div className="hero-portrait">
-            <SiteImage src="/Hero/صورتي.png" alt={lang === "en" ? "Mahmoud Araby" : "محمود عربي"} sizes="(max-width: 768px) 150px, 180px" preload />
-          </div>
-          <div className="hero-title-wrapper">
-
-
-            <HeroTitle lang={lang} title={content.heroTitle} />
-          </div>
-          <Reveal as="p" delay={120} className="hero-description">
+          <HeroTitle title={content.heroTitle} />
+          <Reveal as="p" delay={160} className="hero-description">
             {content.heroDescription}
           </Reveal>
-        </div>
-        <div className="hero-sticker hero-sticker-duck" aria-hidden="true">
-          <SiteImage src="/Hero/duck.png" alt="Duck" className="sticker-img" />
+          <Reveal delay={230}>
+            <a
+              className="hero-booking"
+              href="https://cal.com/araby.ux/intro"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {lang === "en" ? "Schedule a call" : "احجز مكالمة"}
+              <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              focusable="false"
+            >
+              <path fill="#00832D" d="m16 9 6-4v14l-6-4z" />
+              <path fill="#0066DA" d="M2 7h5v10H2z" />
+              <path fill="#E94235" d="m2 7 5-5v5z" />
+              <path fill="#2684FC" d="M2 17h5v5H4a2 2 0 0 1-2-2z" />
+              <path fill="#00AC47" d="M7 17h9v5H7z" />
+              <path fill="#FFBA00" d="M7 2h7a2 2 0 0 1 2 2v5h-4V7H7z" />
+              <path fill="#00AC47" d="M12 9h4v8h-4z" />
+            </svg>
+            </a>
+          </Reveal>
         </div>
       </section>
     </>

@@ -1009,9 +1009,17 @@ a.btn-menu-consultation:hover {
   .faq-mascot:is(:hover, :focus-visible) .faq-mascot-bubble { animation: faq-mascot-chat 8s ease-in-out infinite; }
 }
 
-/* Give the home projects and about sections a little more breathing room. */
+/* Full-width divider at the end of the hero rulers. */
+.hero-section.hero-section-simple {
+  --site-border-width: 3px;
+  --site-border-color: rgb(196 196 196 / 24%);
+}
+:root[data-theme="light"] .hero-section.hero-section-simple {
+  --site-border-color: #dcdfe4;
+}
+
 #projects.programs-section {
-  padding-top: calc(clamp(3rem, 5vw, 5rem) + 24px) !important;
+  padding-top: clamp(72px, 6vw, 96px) !important;
   padding-bottom: calc(clamp(2.5rem, 4vw, 4rem) + 24px) !important;
 }
 #about.about-section { padding-top: 72px !important; }
@@ -1138,6 +1146,14 @@ body:has(#about .bio-layout) { overflow-x: clip; }
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr) minmax(0, 1fr);
   grid-template-areas: "facts intro work";
   overflow-wrap: anywhere;
+}
+@media (min-width: 1025px) {
+  /* Match the frame and reserve both 24px rulers. */
+  #about .bio-layout {
+    box-sizing: border-box;
+    width: min(1400px, 100vw - 32px);
+    padding-inline: 24px;
+  }
 }
 .bio-layout:has(.bio-center + .bio-facts:last-child) {
   grid-template-columns: 1fr 2fr;
