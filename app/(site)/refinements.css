@@ -1118,7 +1118,13 @@ a.btn-menu-consultation:hover {
 #projects .work-summary h3 { display: inline; font: inherit; font-weight: 500; color: var(--theme-ink); }
 .work-wide { flex-basis: max(53cqw, 380px); background: transparent; padding: 0; }
 .work-wide .work-cover { border-radius: 12px; }
-.work-wide .work-copy { flex-direction: column-reverse; }
+.work-wide .work-copy { flex: 1; flex-direction: column-reverse; }
+.work-wide .work-summary,
+.work-wide .work-copy p {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
 .work-wide .work-summary { font-size: 16px; }
 .work-wide .work-summary span { font-weight: 400; }
 .work-wide .project-icon { flex: none; width: 46px; height: 46px; }
