@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useSiteReady } from "./site-loader";
 const arabicParts = [
   ["أصمّم", "purple-highlight"],
@@ -24,15 +24,29 @@ export default function HeroTitle({ lang = "ar", title }) {
             [" with simplicity, purpose, and ", ""],
             ["impact.", "green-highlight"],
           ]
-        : [
-            [
-              title ||
-                (lang === "en"
-                  ? "I design digital experiences with simplicity, purpose, and impact."
-                  : "أصمّم تجارب رقمية تجمع بين البساطة، الوظيفة، والتأثير."),
-              "",
-            ],
-          ];
+        : splitHeadline(title);
+  const heading = useRef(null);
+  useLayoutEffect(() => {
+    const node = heading.current;
+    const measure = node.querySelector(".hero-title-space");
+    const wrapper = node.parentElement;
+    let active = true;
+    function fit() {
+      if (!active || !wrapper.clientWidth) return;
+      node.style.removeProperty("font-size");
+      const base = parseFloat(getComputedStyle(node).fontSize);
+      const available = wrapper.clientWidth - 14;
+      const width = measure.getBoundingClientRect().width;
+      if (width > available) {
+        node.style.setProperty("font-size", Math.floor(base * available / width * 10) / 10 + "px", "important");
+      }
+    }
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(wrapper, {box:"border-box"});
+    document.fonts.ready.then(fit);
+    return () => { active = false; observer.disconnect(); };
+  }, [title, lang]);
   const ready = useSiteReady();
   const length = parts.reduce((sum, [text]) => sum + text.length, 0);
   const [count, setCount] = useState(length);
@@ -59,6 +73,7 @@ export default function HeroTitle({ lang = "ar", title }) {
   let offset = 0;
   return (
     <h1
+      ref={heading}
       className="hero-title"
       aria-label={parts.map(([text]) => text).join(" ")}
     >
@@ -89,4 +104,15 @@ export default function HeroTitle({ lang = "ar", title }) {
       </span>
     </h1>
   );
+}
+
+function splitHeadline(title) {
+  const words = title.trim().split(/\s+/);
+  if (words.length < 2) return [[title, ""]];
+  let split = 1;
+  for (let i = 2; i < words.length; i++) {
+    if (Math.abs(words.slice(0,i).join(" ").length - title.length/2) <
+        Math.abs(words.slice(0,split).join(" ").length - title.length/2)) split = i;
+  }
+  return [[words.slice(0, split).join(" "), ""], ["", ""], [words.slice(split).join(" "), ""]];
 }

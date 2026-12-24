@@ -1058,7 +1058,16 @@ a.btn-menu-consultation:hover {
   outline-offset: 4px;
 }
 .work-slide::before { content: ""; display: block; aspect-ratio: 16/9; }
-.work-slide :is(img,video) { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; pointer-events: none; }
+.work-slide :is(img,video) {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100% !important;
+  object-fit: contain;
+  object-position: center;
+  pointer-events: none;
+}
 .work-slide[data-side="-1"] { --offset: calc(-100% - var(--slide-gap)); --tilt: 17deg; transform-origin: right center; }
 .work-slide[data-side="1"] { --offset: calc(100% + var(--slide-gap)); --tilt: -17deg; transform-origin: left center; }
 .work-slide[data-side="-2"], .work-slide[data-side="2"] { opacity: 0; pointer-events: none; --offset: 210%; }

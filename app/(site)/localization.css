@@ -400,3 +400,12 @@ html[lang="en"] .portfolio-header .header-container { direction: ltr; }
   html[lang="en"] .hero-section.hero-section-simple { min-height: 640px; }
   .hero-portrait { width: 150px; margin-bottom: 20px; }
 }
+
+/* Size the complete headline once, independent of the typing animation. */
+.hero-section-simple .hero-title-wrapper { width: 100%; }
+.hero-section-simple .hero-title { text-align: center; }
+.hero-section-simple .hero-title-space,
+.hero-section-simple .hero-title-animated { white-space: nowrap; text-wrap: nowrap !important; }
+.hero-section-simple .hero-title-space { width: max-content; margin-inline: auto; }
+.hero-section-simple .title-break { display: inline !important; }
+.hero-section-simple .hero-description { text-wrap: balance; }
