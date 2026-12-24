@@ -1,84 +1,72 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export default function FeaturedWork({ children }) {
-  const root = useRef(null);
+export default function FeaturedWork({ lang, heading, children }) {
+  const track = useRef(null);
+  const [edges, setEdges] = useState({ start: true, end: true });
+  const rtl = lang === "ar";
 
   useEffect(() => {
-    const section = root.current;
-    const track = section.querySelector(".work-track");
-    if (track.children.length < 2 || !window.ResizeObserver) return;
-
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let top = 0;
-    let travel = 0;
-
+    const list = track.current;
     function update() {
-      frame = 0;
-      if (!travel) return;
-      const distance = Math.min(travel, Math.max(0, top - section.getBoundingClientRect().top));
-      const step = travel / (track.children.length - 1);
-      const pair = Math.floor(distance / step);
-      const fraction = Math.min(1, Math.max(0, (distance / step - pair - 0.15) / 0.7));
-      const eased = fraction * fraction * (3 - 2 * fraction);
-      track.style.transform = `translateY(${-(pair + eased) * step}px)`;
+      const x = Math.abs(list.scrollLeft);
+      const start = x <= 1;
+      const end = x >= list.scrollWidth - list.clientWidth - 1;
+      setEdges(old => old.start === start && old.end === end ? old : { start, end });
     }
-
-    function schedule() {
-      if (!frame && travel) frame = requestAnimationFrame(update);
-    }
-
-    function measure() {
-      const header = document.querySelector(".portfolio-header");
-      const inset = (header?.offsetHeight || 80) + 16;
-      const height = track.firstElementChild.offsetHeight;
-      const spare = window.innerHeight - inset - height;
-      // Use the regular document flow on short screens and for reduced motion.
-      if (motion.matches || spare < 16 || !height) {
-        travel = 0;
-        section.removeAttribute("data-pinned");
-        track.style.removeProperty("transform");
-        return;
-      }
-      top = inset + Math.min(72, (spare - 16) / 2);
-      travel = track.offsetHeight - height;
-      section.style.setProperty("--pair-top", top + "px");
-      section.style.setProperty("--pair-size", height + "px");
-      section.style.setProperty("--track-size", track.offsetHeight + "px");
-      section.dataset.pinned = "";
-      update();
-    }
-
-    function focusPair(event) {
-      if (!travel || !event.target.matches(":focus-visible")) return;
-      const row = event.target.closest(".work-pair");
-      if (row) window.scrollBy({ top: section.getBoundingClientRect().top - top + row.offsetTop, behavior: "instant" });
-    }
-
-    const observer = new ResizeObserver(measure);
-    observer.observe(track);
-    measure();
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", schedule, { passive: true });
-    motion.addEventListener("change", measure);
-    track.addEventListener("focusin", focusPair);
+    const observer = new ResizeObserver(update);
+    observer.observe(list);
+    list.addEventListener("scroll", update, { passive: true });
+    update();
     return () => {
       observer.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", measure);
-      motion.removeEventListener("change", measure);
-      track.removeEventListener("focusin", focusPair);
+      list.removeEventListener("scroll", update);
     };
   }, [children]);
 
+  function move(step) {
+    const list = track.current;
+    const x = Math.abs(list.scrollLeft);
+    const max = list.scrollWidth - list.clientWidth;
+    const edge = rtl ? "right" : "left";
+    const origin = list.firstElementChild.getBoundingClientRect()[edge];
+    const stops = Array.from(list.children, card =>
+      Math.abs(card.getBoundingClientRect()[edge] - origin)
+    );
+    const target = step > 0
+      ? stops.find(stop => stop > x + 1) ?? max
+      : stops.reverse().find(stop => stop < x - 1) ?? 0;
+    list.scrollTo({
+      left: (rtl ? -1 : 1) * Math.min(max, target),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }
+
   return (
-    <div className="work-show" ref={root}>
-      <div className="work-window">
-        <div className="work-track">{children}</div>
+    <div className="work-show" dir={rtl ? "rtl" : "ltr"}>
+      <div className="work-heading">
+        {heading}
+        {!(edges.start && edges.end) && (
+          <div className="work-controls">
+            {[-1, 1].map(step => (
+              <button key={step} type="button" aria-controls="work-track"
+                aria-label={step < 0
+                  ? (rtl ? "المشروع السابق" : "Previous project")
+                  : (rtl ? "المشروع التالي" : "Next project")}
+                disabled={step < 0 ? edges.start : edges.end}
+                onClick={() => move(step)}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"
+                  strokeLinejoin="round" aria-hidden="true">
+                  <path d={(step < 0) !== rtl ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+                </svg>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
+      <div id="work-track" className="work-track" ref={track}>{children}</div>
     </div>
   );
 }
