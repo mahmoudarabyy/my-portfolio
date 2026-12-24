@@ -104,20 +104,9 @@ export default async function HomeSections({ lang = "ar", content }) {
           </div>
         </div>
         <div className="services-container">
-          <h2 className="offer-label">{t("خدماتي")}</h2>
-          <div className="offer-banner" aria-hidden="true" dir="ltr">
-            <div className="offer-track">
-              {[0,1].map(copy => (
-                <div className="offer-run" key={copy}>
-                  {[0,1,2,3].map(n => (
-                    <div key={n} className="offer-word">
-                      <span>{t("خدماتي")}</span>
-                      <small dir={lang === "en" ? "ltr" : "rtl"}>{lang === "en" ? "What I offer" : "ما أقدّمه"}</small>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
+          <div className="services-header">
+            <h2 className="services-title">{t("خدماتي")}</h2>
+            <p className="services-subtitle">{content.servicesIntro}</p>
           </div>
           <div className="offer-list">
             {offers.map(({image,ar,en}, i) => {
