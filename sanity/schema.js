@@ -275,6 +275,14 @@ export const projectSchema = defineType({
     }),
     ...imageField("icon", "أيقونة المشروع (مربعة، اختياري)"),
     ...imageField("cardImage", "صورة الكارت", true),
+    defineField({
+      name: "featuredCover",
+      title: "غلاف المشاريع المختارة — اختياري",
+      type: "file",
+      group: "images",
+      options: { accept: mediaAccept },
+      description: "للسلايدر في الرئيسية فقط، باللغتين. ارفع صورة أو GIF أو فيديو بعرض 1920 وارتفاع 1080 بكسل (16:9). عند تركه فارغًا تظهر صورة الكارت وقد تُقصّ أطرافها لتملأ الإطار.",
+    }),
     ...imageField(
       "coverImage",
       "غلاف دراسة الحالة",

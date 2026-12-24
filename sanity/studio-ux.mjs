@@ -1,7 +1,7 @@
 import { projectBilingualFields } from "../lib/localization.mjs";
 // Studio presentation only: field names and stored document shapes stay unchanged.
 const sections = [
-  ['card', 'الكارت والغلاف', 'basic', ['mainTitle','slug','cardTitle','cardDescription','icon','iconMedia','cardImage','cardImageMedia','coverImage','coverImageMedia','coverVideo']],
+  ['card', 'الكارت والغلاف', 'basic', ['mainTitle','slug','cardTitle','cardDescription','icon','iconMedia','cardImage','cardImageMedia','featuredCover','coverImage','coverImageMedia','coverVideo']],
   ['details', 'معلومات المشروع', 'basic', ['field','year','timeline','role','projectType','categories','client']],
   ['about', '١. عن المشروع', 'story', ['summary','aboutMediaLayout','aboutImg','aboutImgMedia','aboutSecondImg','aboutSecondImgMedia']],
   ['challenge', '٢. التحدي', 'story', ['problemLead','problemExtra','problemImg','problemImgMedia']],

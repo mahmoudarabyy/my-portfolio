@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, useRef, useState } from "react";
+import { Children, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 
 export default function FeaturedWork({ items, children, lang }) {
@@ -78,13 +78,36 @@ export default function FeaturedWork({ items, children, lang }) {
       <div className="work-controls">
         {count > 1 && <button type="button" aria-label={en ? "Previous project" : "المشروع السابق"} onClick={()=>move(-1)}><Arrow right={!en}/></button>}
         <div aria-live="polite" aria-atomic="true">
-          <strong dir="auto">{current.title}</strong>
+          <WorkTitle title={current.title} />
           {count > 1 && <small>{en ? "Drag to explore" : "اسحب لاستكشاف المشاريع"}</small>}
         </div>
         {count > 1 && <button type="button" aria-label={en ? "Next project" : "المشروع التالي"} onClick={()=>move(1)}><Arrow right={en}/></button>}
       </div>
     </div>
   );
+}
+
+function WorkTitle({ title }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const node = ref.current;
+    let active = true;
+    function fit() {
+      if (!active || !node.clientWidth) return;
+      node.style.removeProperty("font-size");
+      const width = node.clientWidth;
+      if (node.scrollWidth > width) {
+        const base = parseFloat(getComputedStyle(node).fontSize);
+        node.style.fontSize = Math.floor(base * (width - 2) / node.scrollWidth * 10) / 10 + "px";
+      }
+    }
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(node.closest(".work-controls"));
+    document.fonts.ready.then(fit);
+    return () => { active = false; observer.disconnect(); };
+  }, [title]);
+  return <strong ref={ref} dir="auto">{title}</strong>;
 }
 
 function Arrow({right}) {

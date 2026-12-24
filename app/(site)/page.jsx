@@ -41,7 +41,7 @@ export default async function HomePage({ lang = "ar" }) {
             href: localePath("/projects/" + project.id, lang),
           }))}>
             {featured.map(project => (
-              <SiteImage key={project.id} src={project.cardImage} alt={project.cardTitle}
+              <SiteImage key={project.id} src={project.featuredCover || project.cardImage} alt={project.cardTitle}
                 sizes="(max-width: 768px) 78vw, (max-width: 1600px) 52vw, 820px" />
             ))}
           </FeaturedWork>
