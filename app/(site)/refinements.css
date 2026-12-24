@@ -1025,32 +1025,13 @@ a.btn-menu-consultation:hover {
   #about .about-container { padding-bottom: 64px; }
 }
 
-/* Start-align homepage headings in both reading directions. */
-:is(#projects .programs-header, #services .services-header, #articles .articles-header,
-    #testimonials .client-voices-heading, #faq .feedback-heading) {
-  text-align: start;
-  align-items: flex-start;
-}
-:is(#projects .programs-header, #services .services-header, #articles .articles-header,
-    #testimonials .client-voices-heading, #faq .feedback-heading) > h2 {
-  text-align: start;
-  font-size: clamp(32px, 4.4vw, 60px) !important;
-  line-height: 1.25;
-  text-wrap: balance;
-}
-#services .services-subtitle, #articles .articles-description, #projects .programs-subtitle {
-  margin-inline: 0;
-  text-align: start;
-}
-@media (min-width: 1025px) {
-  #projects .programs-container-border { padding-inline: 0; }
-  #projects .programs-header { padding-inline: clamp(2.5rem, 5vw, 6rem); }
-}
-
 /* Selected work on the homepage */
 #projects.programs-section { overflow: clip; }
 #projects .programs-container-border { overflow: visible; }
-
+#projects .programs-header, #projects .programs-title, #projects .programs-subtitle {
+  text-align: center !important;
+  margin-inline: auto;
+}
 .work-stage {
   --slide-width: min(52vw, 820px);
   --slide-gap: clamp(14px, 1.5vw, 28px);
