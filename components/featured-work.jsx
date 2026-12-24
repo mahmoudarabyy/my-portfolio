@@ -1,78 +1,83 @@
 "use client";
 
-import { Children, useRef, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef } from "react";
 
-export default function FeaturedWork({ items, children, lang }) {
-  const [position, setPosition] = useState(0);
-  const pointer = useRef(null);
-  const dragged = useRef(false);
-  const en = lang === "en";
-  const direction = en ? 1 : -1;
-  const count = items.length;
-  const slides = Children.toArray(children);
-  if (!count) return null;
-  const wrap = n => ((n % count) + count) % count;
-  const move = step => setPosition(n => n + step);
-  function finish(event) {
-    const start = pointer.current;
-    if (!start || event.pointerId !== start.id) return;
-    pointer.current = null;
-    event.currentTarget.style.removeProperty("--drag");
-    event.currentTarget.removeAttribute("data-moving");
-    const distance = event.clientX - start.x;
-    if (event.type === "pointerup" && Math.abs(distance) > 35) {
-      dragged.current = true;
-      move(-Math.sign(distance) * direction);
+export default function FeaturedWork({ children }) {
+  const root = useRef(null);
+
+  useEffect(() => {
+    const section = root.current;
+    const track = section.querySelector(".work-track");
+    if (track.children.length < 2 || !window.ResizeObserver) return;
+
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let top = 0;
+    let travel = 0;
+
+    function update() {
+      frame = 0;
+      if (!travel) return;
+      const distance = Math.min(travel, Math.max(0, top - section.getBoundingClientRect().top));
+      const step = travel / (track.children.length - 1);
+      const pair = Math.floor(distance / step);
+      const fraction = Math.min(1, Math.max(0, (distance / step - pair - 0.15) / 0.7));
+      const eased = fraction * fraction * (3 - 2 * fraction);
+      track.style.transform = `translateY(${-(pair + eased) * step}px)`;
     }
-  }
+
+    function schedule() {
+      if (!frame && travel) frame = requestAnimationFrame(update);
+    }
+
+    function measure() {
+      const header = document.querySelector(".portfolio-header");
+      const inset = (header?.offsetHeight || 80) + 16;
+      const height = track.firstElementChild.offsetHeight;
+      const spare = window.innerHeight - inset - height;
+      // Use the regular document flow on short screens and for reduced motion.
+      if (motion.matches || spare < 16 || !height) {
+        travel = 0;
+        section.removeAttribute("data-pinned");
+        track.style.removeProperty("transform");
+        return;
+      }
+      top = inset + Math.min(72, (spare - 16) / 2);
+      travel = track.offsetHeight - height;
+      section.style.setProperty("--pair-top", top + "px");
+      section.style.setProperty("--pair-size", height + "px");
+      section.style.setProperty("--track-size", track.offsetHeight + "px");
+      section.dataset.pinned = "";
+      update();
+    }
+
+    function focusPair(event) {
+      if (!travel || !event.target.matches(":focus-visible")) return;
+      const row = event.target.closest(".work-pair");
+      if (row) window.scrollBy({ top: section.getBoundingClientRect().top - top + row.offsetTop, behavior: "instant" });
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(track);
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", schedule, { passive: true });
+    motion.addEventListener("change", measure);
+    track.addEventListener("focusin", focusPair);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", measure);
+      motion.removeEventListener("change", measure);
+      track.removeEventListener("focusin", focusPair);
+    };
+  }, [children]);
+
   return (
-    <div className="work-show" role="region" aria-label={en ? "Selected projects" : "المشاريع المختارة"}
-      onKeyDown={event => {
-        if (count > 1 && ["ArrowLeft","ArrowRight"].includes(event.key)) {
-          event.preventDefault();
-          move((event.key === "ArrowLeft" ? -1 : 1) * direction);
-        }
-      }}>
-      <div className="work-stage" dir="ltr"
-        onDragStart={event => event.preventDefault()}
-        onPointerDown={event => {
-          dragged.current = false;
-          if (count < 2 || !event.isPrimary || event.button !== 0) return;
-          pointer.current = { id:event.pointerId, x:event.clientX };
-          event.target.setPointerCapture(event.pointerId);
-        }}
-        onPointerMove={event => {
-          if (pointer.current?.id !== event.pointerId) return;
-          const dx = event.clientX - pointer.current.x;
-          if (Math.abs(dx) < 6 && !dragged.current) return;
-          dragged.current = true;
-          event.currentTarget.dataset.moving = "true";
-          event.currentTarget.style.setProperty("--drag", Math.max(-160, Math.min(160, dx)) + "px");
-        }}
-        onPointerUp={finish} onPointerCancel={finish}
-        onClickCapture={event => {
-          if (dragged.current && event.detail) {
-            event.preventDefault();
-            event.stopPropagation();
-            dragged.current = false;
-          }
-        }}>
-        {(count > 1 ? [-2,-1,0,1,2] : [0]).map(offset => {
-          const index = wrap(position + offset);
-          const item = items[index];
-          const side = offset * direction;
-          return (
-            <Link key={position + offset} href={item.href} prefetch={false}
-              className="work-slide" data-side={side} aria-label={item.title}
-              tabIndex={offset ? -1 : 0} aria-hidden={offset !== 0}
-              onClick={event => {
-                if (offset) { event.preventDefault(); move(offset); }
-              }}>
-              {slides[index]}
-            </Link>
-          );
-        })}
+    <div className="work-show" ref={root}>
+      <div className="work-window">
+        <div className="work-track">{children}</div>
       </div>
     </div>
   );

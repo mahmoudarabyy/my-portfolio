@@ -441,3 +441,61 @@ html[lang="en"] .hero-booking { text-transform: uppercase; font-size: 13px; }
   .hero-section.hero-section-simple { min-height: 560px; padding: 24px 16px 28px !important; gap: 28px; }
   .hero-section-simple .intro-portrait { width: 150px; margin-bottom: 20px; }
 }
+
+/* Shared wordmark */
+.portfolio-header-logo { justify-self: stretch; min-width: 0; container-type: inline-size; }
+.portfolio-header-logo .logo-link, .menu-logo-link, .footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.araby-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--theme-ink);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.araby-initials {
+  font: 800 18px/1 Inter, sans-serif;
+  letter-spacing: .045em;
+}
+.araby-window {
+  height: 1.6em;
+  overflow: hidden;
+  padding-inline-start: 15px;
+  border-inline-start: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+.araby-mark[dir="ltr"] .araby-window {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+}
+.araby-reel { display: grid; grid-auto-rows: 1.6em; line-height: 1.6; text-align: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .araby-reel { animation: araby-roll 9s cubic-bezier(.65,0,.25,1) infinite; }
+  .araby-mark:hover .araby-reel { animation-play-state: paused; }
+}
+@keyframes araby-roll {
+  0%, 27% { transform: translateY(0); }
+  33.333%, 60% { transform: translateY(-25%); }
+  66.667%, 94% { transform: translateY(-50%); }
+  100% { transform: translateY(-75%); }
+}
+@container (max-width: 230px) {
+  .araby-mark { gap: 8px; }
+  .araby-initials { font-size: 16px; }
+  .araby-window { padding-inline-start: 8px; font-size: 12px; }
+  .araby-mark[dir="ltr"] .araby-window { font-size: 10px; letter-spacing: .035em; }
+}
+@container (max-width: 170px) {
+  .araby-mark[dir="ltr"] .araby-window { display: none; }
+}
+@container (max-width: 145px) {
+  .araby-window { display: none; }
+}

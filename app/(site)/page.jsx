@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { socialMetadata } from "../../lib/site";
 import { getSiteContent } from "../../lib/site-content";
 import { ui } from "../../lib/ui";
@@ -36,15 +37,32 @@ export default async function HomePage({ lang = "ar" }) {
               )}
             </p>
           </Reveal>
-          <FeaturedWork lang={lang} items={featured.map(project => ({
-            title: project.cardTitle,
-            href: localePath("/projects/" + project.id, lang),
-          }))}>
-            {featured.map(project => (
-              <SiteImage key={project.id} src={project.featuredCover || project.cardImage} alt={project.cardTitle}
-                sizes="(max-width: 768px) 78vw, (max-width: 1600px) 52vw, 820px" />
-            ))}
-          </FeaturedWork>
+          {featured.length > 0 && (
+            <FeaturedWork>
+              {Array.from({ length: Math.ceil(featured.length / 2) }, (_, i) => (
+                <div className="work-pair" key={featured[i * 2].id}>
+                  {featured.slice(i * 2, i * 2 + 2).map(project => (
+                    <Link
+                      key={project.id}
+                      className="work-entry"
+                      href={localePath("/projects/" + project.id, lang)}
+                      prefetch={false}
+                    >
+                      <div className="work-cover">
+                        <SiteImage
+                          src={project.featuredCover || project.cardImage}
+                          alt=""
+                          sizes="(max-width: 680px) 100vw, (max-width: 1400px) 48vw, 640px"
+                        />
+                      </div>
+                      <h3>{project.cardTitle}</h3>
+                      <p>{[project.projectType || project.field, project.year].filter(Boolean).join(" · ")}</p>
+                    </Link>
+                  ))}
+                </div>
+              ))}
+            </FeaturedWork>
+          )}
           {!featured.length && lang === "en" && (
             <p className="writing-empty">
               Case studies in English are coming soon.

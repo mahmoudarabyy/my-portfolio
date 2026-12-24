@@ -2,7 +2,7 @@ import { socials } from "../lib/social-links";
 import { ui } from "../lib/ui";
 import { localePath } from "../lib/localization.mjs";
 import Link from "next/link";
-import SiteImage from "./site-image";
+import BrandMark from "./brand-mark";
 import { whatsappUrl } from "../lib/site";
 
 export default function Footer({ lang = "ar" }) {
@@ -18,11 +18,7 @@ export default function Footer({ lang = "ar" }) {
                 className="footer-logo-link"
                 aria-label={t("محمود عربي")}
               >
-                <SiteImage
-                  src="/Logo.png"
-                  alt={t("عربي")}
-                  className="footer-logo-img"
-                />
+                <BrandMark lang={lang} />
               </Link>
               <p className="footer-bio">
                 {t(

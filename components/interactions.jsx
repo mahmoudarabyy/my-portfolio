@@ -10,6 +10,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import BrandMark from "./brand-mark";
 import SiteImage from "./site-image";
 import ThemeToggle from "./theme-toggle";
 import { ui } from "../lib/ui";
@@ -60,12 +61,7 @@ function Header() {
               className="logo-link"
               aria-label={t("الرئيسية")}
             >
-              <SiteImage
-                src="/Logo.png"
-                alt={t("عربي")}
-                className="logo-img"
-                sizes="80px"
-              />
+              <BrandMark lang={lang} />
             </Link>
           </div>
           <nav className="portfolio-header-nav" aria-label={t("التنقل الرئيسي")}>
@@ -353,12 +349,7 @@ export function InterfaceProvider({
                       className="menu-logo-link"
                       onClick={close}
                     >
-                      <SiteImage
-                        src="/Logo.png"
-                        alt={t("محمود عربي")}
-                        className="menu-logo-img"
-                        sizes="80px"
-                      />
+                      <BrandMark lang={lang} />
                     </Link>
                     <div className="menu-actions">
                       <button
