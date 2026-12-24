@@ -109,24 +109,16 @@ export default async function HomeSections({ lang = "ar", content }) {
             <p className="services-subtitle">{content.servicesIntro}</p>
           </div>
           <div className="offer-list">
-            {offers.map(({image,ar,en}, i) => {
-              const [promise,...tags] = lang === "en" ? en : ar;
-              return (
-                <details key={image} className="offer-row" name="portfolio-services" open={i === 0}>
-                  <summary>
-                    <span className="offer-index" dir="ltr">0{i+1}</span>
-                    <span className="offer-title">{content["service"+(i+1)+"Title"]}</span>
-                    <span className="offer-promise">{promise}</span>
-                    <span className="offer-art"><SiteImage src={image} alt="" sizes="200px" /></span>
-                    <span className="offer-toggle" aria-hidden="true" />
-                  </summary>
-                  <div className="offer-copy">
-                    <p>{content["service"+(i+1)+"Body"]}</p>
-                    <ul>{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-                  </div>
-                </details>
-              );
-            })}
+            {serviceScreens.map((image, i) => (
+              <article key={image} className="offer-item">
+                <SiteImage className="offer-screen" src={image} alt="" sizes="180px" />
+                <span className="offer-index">
+                  {lang === "en" ? "Service" : "الخدمة"} <bdi dir="ltr">0{i + 1}</bdi>
+                </span>
+                <h3>{content[`service${i + 1}Title`]}</h3>
+                <p>{content[`service${i + 1}Body`]}</p>
+              </article>
+            ))}
           </div>
         </div>
       </Reveal>
@@ -177,73 +169,9 @@ export default async function HomeSections({ lang = "ar", content }) {
   );
 }
 
-const offers = [
-  {
-    "image": "/خدماتي/Pro Display XDR6547567.png",
-    "ar": [
-      "رحلة أسهل",
-      "بحث المستخدم",
-      "تدفّقات الاستخدام",
-      "مخططات أولية",
-      "اختبار الاستخدام"
-    ],
-    "en": [
-      "Simpler journeys",
-      "User research",
-      "User flows",
-      "Wireframes",
-      "Usability testing"
-    ]
-  },
-  {
-    "image": "/خدماتي/Pro Display XDR.png",
-    "ar": [
-      "واجهات واضحة",
-      "مواقع إلكترونية",
-      "تطبيقات جوال",
-      "لوحات تحكم",
-      "أنظمة تصميم"
-    ],
-    "en": [
-      "Clarity on every screen",
-      "Websites",
-      "Mobile apps",
-      "Dashboards",
-      "Design systems"
-    ]
-  },
-  {
-    "image": "/خدماتي/Pro Display XDR7568.png",
-    "ar": [
-      "هوية تميّزك",
-      "تصميم الشعار",
-      "الألوان",
-      "الخطوط",
-      "دليل الهوية"
-    ],
-    "en": [
-      "A distinctive identity",
-      "Logo design",
-      "Color palette",
-      "Typography",
-      "Brand guidelines"
-    ]
-  },
-  {
-    "image": "/خدماتي/90890-ب.png",
-    "ar": [
-      "من التصميم للإطلاق",
-      "تطوير الواجهات",
-      "تصميم متجاوب",
-      "حركة وتفاعل",
-      "تحسين الأداء"
-    ],
-    "en": [
-      "From design to launch",
-      "Front-end development",
-      "Responsive layouts",
-      "Motion",
-      "Performance"
-    ]
-  }
+const serviceScreens = [
+  "/خدماتي/Pro Display XDR6547567.png",
+  "/خدماتي/Pro Display XDR.png",
+  "/خدماتي/Pro Display XDR7568.png",
+  "/خدماتي/90890-ب.png"
 ];
