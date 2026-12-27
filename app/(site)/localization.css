@@ -312,6 +312,9 @@ html[lang="en"] :is(.article-card, .article-body, .article-heading) {
   border: var(--site-border-width) solid var(--site-border-color) !important;
   border-radius: 999px;
 }
+.portfolio-header :is(.theme-toggle-compact, .language-switch) {
+  border: 1px solid rgba(var(--theme-ink-rgb), 0.24) !important;
+}
 .portfolio-header .luna-menu-toggle {
   display: none !important;
   width: auto; height: 44px; padding: 0 16px !important;
