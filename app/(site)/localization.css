@@ -397,10 +397,17 @@ html[lang="en"] .portfolio-header .header-container { direction: ltr; }
   overflow-wrap: anywhere;
 }
 html[lang="en"] .hero-section-simple .intro-headline {
-  font-size: clamp(23px, 5.55vw, 62px);
-  letter-spacing: -.055em;
-  line-height: 1.2;
-  text-transform: uppercase;
+  font-size: clamp(21px, 5vw, 54px);
+  font-weight: 600 !important;
+  letter-spacing: -.035em;
+  line-height: 1.18;
+  text-transform: none;
+}
+@media (max-width: 480px) {
+  html[lang="en"] .hero-section-simple .intro-headline {
+    letter-spacing: -.025em;
+    line-height: 1.26;
+  }
 }
 .intro-headline .intro-line { display: block; text-wrap: balance; }
 .hero-section-simple .intro-portrait { width: 180px; height: auto; margin-bottom: 24px; }
