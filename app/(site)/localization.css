@@ -1,21 +1,21 @@
-/* Self-hosted Inter for the English site. */
+/* Self-hosted Geist for the English site. */
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter/InterVariable.woff2") format("woff2");
+  font-family: "Geist";
+  src: url("/fonts/geist/Geist-Variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Inter";
-  src: url("/fonts/inter/InterVariable-Italic.woff2") format("woff2");
+  font-family: "Geist";
+  src: url("/fonts/geist/Geist-Italic.woff2") format("woff2");
   font-weight: 100 900;
   font-style: italic;
   font-display: swap;
 }
 html[lang="en"] {
-  --font-sans: "Inter", sans-serif;
-  --font-display: "Inter", sans-serif;
+  --font-sans: "Geist", sans-serif;
+  --font-display: "Geist", sans-serif;
 }
 
 html[lang="en"] body {
@@ -457,6 +457,12 @@ html[lang="en"] .hero-booking { text-transform: uppercase; font-size: 13px; }
   color: var(--theme-ink);
   white-space: nowrap;
   vertical-align: middle;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
 }
 .araby-initials {
   font: 800 18px/1 Inter, sans-serif;

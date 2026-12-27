@@ -298,14 +298,6 @@ a.btn-menu-consultation:hover {
   line-height: 1.5;
   min-height: 3em;
 }
-.all-projects-grid .program-description {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-  line-height: 1.8;
-  min-height: 5.4em;
-}
 .projects-load-more {
   align-self: center;
   padding: 14px 32px;
@@ -491,10 +483,12 @@ a.btn-menu-consultation:hover {
 .program-card .program-description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
   line-height: 1.8;
-  min-height: 5.4em;
+  padding-block: 0;
+  block-size: 2lh;
 }
 .program-card .program-title { min-height: 0; }
 .program-card .program-info { gap: 12px; }
