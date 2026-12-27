@@ -41,7 +41,7 @@ export default async function HomePage({ lang = "ar" }) {
               </Reveal>
           }>
             {featured.map((project, index) => {
-              const variant = ["standard", "wide", "compact"][index % 3];
+              const variant = index % 2 === 0 ? "standard" : "wide";
               return (
                 <Link
                   key={project.id}

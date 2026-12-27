@@ -93,7 +93,6 @@ export default async function HomeSections({ lang = "ar", content }) {
           </div>
           {experiences.length > 0 && (
             <div className="bio-work">
-              <h3>{lang === "en" ? "My experience" : "خبراتي"}</h3>
               {experiences.slice(0, 4).map(item => {
                 const icon = item.iconUrl || resumeIcons[item.company?.trim()];
                 return (

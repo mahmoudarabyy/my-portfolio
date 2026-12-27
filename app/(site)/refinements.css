@@ -1128,18 +1128,10 @@ a.btn-menu-consultation:hover {
 .work-wide .work-summary { font-size: 16px; }
 .work-wide .work-summary span { font-weight: 400; }
 .work-wide .project-icon { flex: none; width: 46px; height: 46px; }
-.work-compact {
-  flex-basis: max(29cqw, 244px);
-  flex-direction: column-reverse;
-  padding: 22px 16px 16px;
-  gap: 36px;
-}
-.work-compact .work-cover { width: 76%; }
 .work-entry:only-child { flex-basis: min(100%, 580px); }
 @container (max-width: 600px) {
   .work-entry { flex-basis: 84cqw; }
   .work-wide { flex-basis: 90cqw; }
-  .work-compact { flex-basis: 76cqw; }
   .work-heading { flex-wrap: wrap; }
   #projects .programs-header { flex: 1 1 205px; }
   .work-controls { padding: 4px; }
